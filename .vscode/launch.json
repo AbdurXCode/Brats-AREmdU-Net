@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Benchmark GPU",
+      "type": "debugpy", "request": "launch", "console": "integratedTerminal",
+      "program": "${workspaceFolder}/main.py", "cwd": "${workspaceFolder}",
+      "args": ["benchmark"]
+    },
+    {
+      "name": "Quick run (smoke test)",
+      "type": "debugpy", "request": "launch", "console": "integratedTerminal",
+      "program": "${workspaceFolder}/main.py", "cwd": "${workspaceFolder}",
+      "args": ["all", "--config", "configs/quick.yaml", "--folds", "0"]
+    },
+    {
+      "name": "Train AREmdU-Net, fold 0 (paper settings)",
+      "type": "debugpy", "request": "launch", "console": "integratedTerminal",
+      "program": "${workspaceFolder}/main.py", "cwd": "${workspaceFolder}",
+      "args": ["train", "--folds", "0"]
+    }
+  ]
+}

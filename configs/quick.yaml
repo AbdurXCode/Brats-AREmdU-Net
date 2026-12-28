@@ -1,0 +1,8 @@
+# Small smoke run: shows that everything works. Never report its scores.
+data:
+  max_patients: 40
+train:
+  output_dir: outputs/quick
+  patches_per_case: 4
+  effective_batch: 2
+  max_epochs: 8

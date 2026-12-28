@@ -1,0 +1,10 @@
+# Install the CUDA build of PyTorch first (see README), then this file.
+torch>=2.4
+torchio>=0.20
+nibabel>=5.0
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+pyyaml>=6.0
+tqdm>=4.65
+kagglehub>=0.3

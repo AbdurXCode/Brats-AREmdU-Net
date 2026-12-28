@@ -1,0 +1,46 @@
+# Full experiment with the paper's settings.
+# [ours] marks values the paper does not give.
+data:
+  name: BraTS2025
+  root: data/raw
+  cache_dir: data/cache
+  cohorts: [GLI]            # adult glioma, as in the paper; null = every compatible cohort
+  pre_treatment_only: true
+  enhancing_label: auto     # 4 for BraTS 2018/2021, 3 from BraTS 2023; auto reads the files
+  norm_region: image        # equation 2 uses the image mean; "brain" = non-zero voxels only
+  max_patients: null
+  split_seed: 42            # controls ONLY the patient split; keep it fixed
+  folds: 5
+  holdout_frac: 0.15        # [ours] the paper's 219 of 1470
+
+model:
+  features: [25, 50, 100, 200, 400, 800]
+  attention_filters: 50     # figure 8
+  leaky_slope: 0.01
+
+train:
+  output_dir: outputs/paper
+  seed: 42                  # weights, patches and augmentation; never affects the split
+  patch_size: 96
+  patches_per_case: 1       # [ours] raise it if the model is undertrained (see README)
+  effective_batch: 32
+  micro_batch: 2            # patches in GPU memory at once; halved automatically if they do not fit
+  max_epochs: 200           # [ours]
+  early_stop: 30
+  lr: 0.01
+  momentum: 0.99
+  weight_decay: 1.0e-6
+  poly_power: 0.9           # [ours] the paper only says the rate is updated every epoch
+  grad_clip: 12.0           # [ours]
+  aug_prob: 0.5
+
+runtime:                    # speed and memory only
+  num_workers: 4
+  amp: auto                 # auto | bf16 | fp16 | off
+  checkpointing: false      # true = less GPU memory, slower
+  gpu_memory_fraction: 0.9  # stops Windows from silently spilling into slow shared memory
+
+infer:
+  overlap: 0.5
+  window_batch: 4
+  threshold: 0.5

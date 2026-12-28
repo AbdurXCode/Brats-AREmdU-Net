@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data, caches, weights and results do not belong in git
+/data/
+/outputs/
+*.nii
+*.nii.gz
+*.pt
