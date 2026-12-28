@@ -23,12 +23,16 @@ use `.venv\Scripts\python` in place of `python`.
 
 ```powershell
 python main.py benchmark                                    # GPU speed and memory, no data needed
-python main.py download                                     # BraTS 2025 from Kaggle into data/raw
+python main.py download                                     # BraTS 2021 from Kaggle into data/raw
 python main.py all --config configs/quick.yaml --folds 0    # smoke test on 40 patients
 python main.py prepare                                      # preprocess every scan once
 python main.py train --folds 0                              # AREmdU-Net, one fold
 python main.py all --models all                             # full experiment: 4 models x 5 folds
 ```
+
+`download` fetches `dschettler8845/brats-2021-task1` (13.4 GB) and unpacks it. Allow about 70 GB of
+free disk space for the archive, the unpacked scans and the cache. Other datasets must contain
+original BraTS NIfTI scans (`.nii` or `.nii.gz`) with all four modalities.
 
 If you already have the data, skip `download` and set `data.root` in `configs/paper.yaml`.
 The benchmark, the smoke test and one-fold training are also in Cursor's *Run and Debug* panel.
@@ -102,8 +106,8 @@ Measured with the full network on 96³ patches on an RTX 5070 Laptop GPU (8 GB):
 ## Reporting results
 
 - Never report `quick.yaml` scores.
-- BraTS 2025 is not BraTS 2018 or 2021, so scores are not expected to equal the paper's. Say which
-  data was used, and that validation used held-out labelled patients, not the official server.
+- State which data was used, and that the scores come from held-out labelled patients, not the
+  official BraTS validation server. They are therefore not directly comparable with the paper's.
 - The best epoch is chosen on the validation fold, so cross-validation scores are slightly
   optimistic. The held-out scores are not affected.
 - One patch per case gives few weight updates per epoch (about 33 for 1,050 training scans). If

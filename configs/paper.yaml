@@ -1,7 +1,7 @@
 # Full experiment with the paper's settings.
 # [ours] marks values the paper does not give.
 data:
-  name: BraTS2025
+  name: BraTS2021
   root: data/raw
   cache_dir: data/cache
   cohorts: [GLI]            # adult glioma, as in the paper; null = every compatible cohort

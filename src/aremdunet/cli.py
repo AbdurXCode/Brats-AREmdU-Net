@@ -18,7 +18,7 @@ from .models.network import MAIN_MODEL, VARIANTS
 from .utils import save_json, setup_device
 
 log = logging.getLogger("aremdunet")
-KAGGLE_DATASET = "patiencebwire/brats-2025"
+KAGGLE_DATASET = "dschettler8845/brats-2021-task1"
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -32,7 +32,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
 
     parser = argparse.ArgumentParser(prog="main.py", description="AREmdU-Net for BraTS")
     sub = parser.add_subparsers(dest="command", required=True)
-    p = sub.add_parser("download", parents=[common], help="get the dataset from Kaggle")
+    p = sub.add_parser("download", parents=[common], help="get BraTS 2021 from Kaggle (13.4 GB)")
     p.add_argument("--dataset", default=KAGGLE_DATASET)
     sub.add_parser("prepare", parents=[common], help="preprocess and cache every scan once")
     sub.add_parser("benchmark", parents=[common], help="measure GPU speed and memory")

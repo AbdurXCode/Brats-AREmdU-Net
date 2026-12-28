@@ -12,7 +12,7 @@ import yaml
 
 @dataclass
 class DataConfig:
-    name: str = "BraTS2025"
+    name: str = "BraTS2021"
     root: str = "data/raw"
     cache_dir: str = "data/cache"
     cohorts: list | None = field(default_factory=lambda: ["GLI"])
